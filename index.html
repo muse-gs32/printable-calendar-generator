@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Printable Calendar Generator 2027 — Monthly Calendar to Print</title>
+<meta name="description" content="Make a free printable monthly calendar for 2027 or any year. Choose Monday or Sunday start, pick a color theme, print one month or all 12 months. No sign-up, no watermark.">
+<link rel="canonical" href="https://muse-gs32.github.io/printable-calendar-generator/">
+<style>
+:root{--accent:#2563eb;--accent-soft:#dbeafe}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;margin:0;background:#f6f7f9;color:#1f2430}
+header{background:#fff;border-bottom:1px solid #e5e7eb;padding:20px 16px;text-align:center}
+h1{margin:0 0 6px;font-size:28px}
+.sub{color:#5b6472;margin:0}
+.controls{max-width:980px;margin:16px auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:center}
+label{font-size:13px;color:#5b6472;display:flex;flex-direction:column;gap:4px}
+select,input{font-size:16px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+button{font-size:16px;padding:9px 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+button.secondary{background:#eef2f7;color:#1f2430;border:1px solid #cbd5e1}
+.sheet{max-width:980px;margin:16px auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px}
+.sheet h2{text-align:center;margin:0 0 14px;font-size:30px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{background:var(--accent);color:#fff;padding:8px 4px;font-size:14px}
+td{border:1px solid #d7dce3;height:92px;vertical-align:top;padding:6px;font-size:15px}
+td.weekend{background:var(--accent-soft)}
+td.empty{background:#fafbfc}
+.notes{margin-top:14px;color:#5b6472;font-size:13px}
+.notes .line{border-bottom:1px solid #d7dce3;height:26px}
+.promo{max-width:980px;margin:16px auto;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:16px;text-align:center}
+.promo a{color:#c2410c;font-weight:600}
+footer{text-align:center;color:#8a93a3;font-size:13px;padding:20px 16px 32px}
+footer a{color:#5b6472}
+@media print{
+  body{background:#fff}
+  header,.controls,.promo,footer{display:none}
+  .sheet{border:0;border-radius:0;margin:0;max-width:none;page-break-after:always}
+  td{height:118px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Free Printable Calendar Generator</h1>
+<p class="sub">Monthly calendar for 2027 — or any year. No sign-up, no watermark. 免费可打印日历生成器</p>
+</header>
+
+<div class="controls">
+<label>Year 年份 <input id="year" type="number" min="1900" max="2200" value="2027"></label>
+<label>Month 月份 <select id="month"></select></label>
+<label>Week starts 周起始
+<select id="start"><option value="1">Monday 周一</option><option value="0">Sunday 周日</option></select></label>
+<label>Theme 配色
+<select id="theme">
+<option value="#2563eb|#dbeafe">Blue 蓝</option>
+<option value="#059669|#d1fae5">Green 绿</option>
+<option value="#dc2626|#fee2e2">Red 红</option>
+<option value="#7c3aed|#ede9fe">Purple 紫</option>
+<option value="#111827|#e5e7eb">Mono 黑白省墨</option>
+</select></label>
+<button id="printMonth">Print this month 打印本月</button>
+<button id="printYear" class="secondary">Print all 12 months 打印全年</button>
+</div>
+
+<main id="out"></main>
+
+<div class="promo">
+🎄 Planning family time? Get the <a href="https://payhip.com/b/F6XL5" rel="noopener">Nuonuo &amp; Ali Christmas Family Activity Pack</a> — 54 printable pages, bilingual EN/中文.
+<br>More free printables: <a href="https://play.msntyz.com/printable/" rel="noopener">word search, maze &amp; sudoku generators</a>
+</div>
+
+<footer>Open source (MIT) · <a href="https://github.com/muse-gs32/printable-calendar-generator">GitHub</a> · Dates are generated in your browser, nothing is uploaded.</footer>
+
+<script>
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MONTHS_ZH=["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const DAYS_ZH=["日","一","二","三","四","五","六"];
+const $=id=>document.getElementById(id);
+MONTHS.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m+" "+MONTHS_ZH[i];$("month").appendChild(o);});
+$("month").value=0;
+
+function monthSheet(year,month,start){
+  const first=new Date(year,month,1);
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  let offset=(first.getDay()-start+7)%7;
+  const order=[...Array(7).keys()].map(i=>(start+i)%7);
+  let html=`<section class="sheet"><h2>${MONTHS[month]} ${year} · ${MONTHS_ZH[month]}</h2><table><thead><tr>`;
+  order.forEach(d=>{html+=`<th>${DAYS[d]} 周${DAYS_ZH[d]}</th>`;});
+  html+="</tr></thead><tbody><tr>";
+  for(let i=0;i<offset;i++)html+='<td class="empty"></td>';
+  for(let day=1;day<=daysInMonth;day++){
+    const dow=new Date(year,month,day).getDay();
+    const cls=(dow===0||dow===6)?' class="weekend"':'';
+    html+=`<td${cls}><strong>${day}</strong></td>`;
+    if((offset+day)%7===0&&day<daysInMonth)html+="</tr><tr>";
+  }
+  const tail=(7-(offset+daysInMonth)%7)%7;
+  for(let i=0;i<tail;i++)html+='<td class="empty"></td>';
+  html+='</tr></tbody></table><div class="notes">Notes 备注<div class="line"></div><div class="line"></div></div></section>';
+  return html;
+}
+function render(all){
+  const year=Math.min(2200,Math.max(1900,parseInt($("year").value,10)||2027));
+  const start=parseInt($("start").value,10);
+  const [accent,soft]=$("theme").value.split("|");
+  document.documentElement.style.setProperty("--accent",accent);
+  document.documentElement.style.setProperty("--accent-soft",soft);
+  $("out").innerHTML=all
+    ? [...Array(12).keys()].map(m=>monthSheet(year,m,start)).join("")
+    : monthSheet(year,parseInt($("month").value,10),start);
+}
+["year","month","start","theme"].forEach(id=>$(id).addEventListener("change",()=>render(false)));
+$("printMonth").addEventListener("click",()=>{render(false);window.print();});
+$("printYear").addEventListener("click",()=>{render(true);window.print();});
+render(false);
+</script>
+</body>
+</html>

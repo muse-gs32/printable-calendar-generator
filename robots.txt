@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muse-gs32.github.io/printable-calendar-generator/sitemap.xml
